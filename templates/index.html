@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI WORLD</title>
+  <style>
+    :root {
+      --mode-accent: #6366f1;
+      --mode-bg: #121a30;
+      --mode-card-bg: #16203a;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #090e1a;
+      color: #f1f5f9;
+      padding: 16px;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 18px;
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+    .hero .subtitle {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .hero .welcome {
+      display: inline-block;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--mode-accent);
+      color: #e2e8f0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .card {
+      background: #16203a;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .card.active {
+      border-color: var(--mode-accent);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.05), 0 8px 20px rgba(0, 0, 0, 0.35);
+      background: var(--mode-card-bg);
+    }
+    .chat {
+      margin-top: 25px;
+      background: var(--mode-bg);
+      border: 1.5px solid var(--mode-accent);
+      padding: 18px;
+      border-radius: 15px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .mode-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--mode-accent);
+      color: #ffffff;
+    }
+    .clear-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+      cursor: pointer;
+    }
+    .clear-btn:hover {
+      background: rgba(239, 68, 68, 0.32);
+    }
+    #messages {
+      height: 310px;
+      overflow-y: auto;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.22);
+    }
+    .msg {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      line-height: 1.65;
+      word-break: break-word;
+    }
+    .msg-body {
+      margin-top: 4px;
+    }
+    .msg-line {
+      margin: 4px 0;
+    }
+    .code-block {
+      margin: 10px 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #060a14;
+      direction: ltr;
+      text-align: left;
+    }
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .copy-btn {
+      padding: 3px 9px;
+      font-size: 11px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .code-block pre {
+      margin: 0;
+      padding: 10px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    code.inline-code {
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      direction: ltr;
+      unicode-bidi: embed;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    #message {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0b1222;
+      color: #fff;
+      font-size: 14px;
+    }
+    .send-btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--mode-accent);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+    .send-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>AI WORLD</h1>
+    <p class="subtitle">منصتك الذكية للإبداع والتكنولوجيا</p>
+    <div class="welcome">مرحبا بك في عالم الذكاء الاصطناعي</div>
+  </header>
+
+  <div class="grid">
+    <div id="card-chat" class="card active" onclick="selectMode('chat')"><h3>🤖 AI Chat</h3><p>المحادثة الذكية</p></div>
+    <div id="card-code" class="card" onclick="selectMode('code')"><h3>💻 Code AI</h3><p>مساعد البرمجة</p></div>
+    <div id="card-writer" class="card" onclick="selectMode('writer')"><h3>✍️ Writer AI</h3><p>إنشاء النصوص</p></div>
+    <div id="card-web" class="card" onclick="selectMode('web')"><h3>🌐 Web AI</h3><p>إنشاء المواقع</p></div>
+  </div>
+
+  <div class="chat" id="chat-box">
+    <div class="chat-header">
+      <div class="mode-badge" id="mode-badge">الوضع الحالي: AI Chat (المحادثة الذكية)</div>
+      <button class="clear-btn" onclick="clearSession()">جلسة جديدة 🗑️</button>
+    </div>
+    <div id="messages"></div>
+    <div class="controls">
+      <input id="message" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key==='Enter') sendMessage()" />
+      <button class="send-btn" id="send-btn" onclick="sendMessage()">إرسال</button>
+    </div>
+  </div>
+
+  <script>
+    const MODE_CONFIG = {
+      chat: { label: "AI Chat (المحادثة الذكية)", accent: "#6366f1", chatBg: "#141836", cardBg: "#1b2147" },
+      code: { label: "Code AI (مساعد البرمجة)", accent: "#10b981", chatBg: "#0b2922", cardBg: "#10382e" },
+      writer: { label: "Writer AI (إنشاء النصوص)", accent: "#f59e0b", chatBg: "#291e0b", cardBg: "#38280e" },
+      web: { label: "Web AI (إنشاء المواقع)", accent: "#0ea5e9", chatBg: "#0c2438", cardBg: "#11324d" }
+    };
+
+    let currentMode = "chat";
+
+    function selectMode(mode) {
+      if (!MODE_CONFIG[mode]) mode = "chat";
+      currentMode = mode;
+      const cfg = MODE_CONFIG[mode];
+
+      document.documentElement.style.setProperty("--mode-accent", cfg.accent);
+      document.documentElement.style.setProperty("--mode-bg", cfg.chatBg);
+      document.documentElement.style.setProperty("--mode-card-bg", cfg.cardBg);
+
+      document.querySelectorAll(".card").forEach(el => el.classList.remove("active"));
+      const activeCard = document.getElementById("card-" + mode);
+      if (activeCard) activeCard.classList.add("active");
+
+      const badge = document.getElementById("mode-badge");
+      if (badge) badge.textContent = "الوضع الحالي: " + cfg.label;
+
+      const input = document.getElementById("message");
+      if (input) input.focus();
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatInline(text) {
+      let safe = escapeHTML(text);
+      safe = safe.replace(/`([^`\n]+)`/g, "<code class='inline-code'>$1</code>");
+      safe = safe.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+      return safe;
+    }
+
+    function formatMarkdown(rawText) {
+      const text = String(rawText || "").replace(/\r\n/g, "\n");
+      const parts = text.split(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g);
+      let html = "";
+
+      for (let i = 0; i < parts.length; i += 3) {
+        const normalChunk = parts[i] || "";
+        if (normalChunk) {
+          const lines = normalChunk.split("\n");
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed) continue;
+            if (/^###\s+/.test(trimmed)) {
+              html += "<div class='msg-line'><h4>" + formatInline(trimmed.replace(/^###\s+/, "")) + "</h4></div>";
+            } else if (/^##\s+/.test(trimmed)) {
+              html += "<div class='msg-line'><h3>" + formatInline(trimmed.replace(/^##\s+/, "")) + "</h3></div>";
+            } else if (/^[-*]\s+/.test(trimmed)) {
+              html += "<div class='msg-line'>• " + formatInline(trimmed.replace(/^[-*]\s+/, "")) + "</div>";
+            } else {
+              html += "<div class='msg-line'>" + formatInline(line) + "</div>";
+            }
+          }
+        }
+
+        if (i + 2 < parts.length) {
+          const lang = escapeHTML((parts[i + 1] || "code").trim() || "code");
+          const codeBody = escapeHTML(parts[i + 2] || "");
+          const blockId = "code-" + Math.random().toString(36).slice(2, 9);
+          html += `
+            <div class="code-block">
+              <div class="code-header">
+                <span>${lang}</span>
+                <button type="button" class="copy-btn" onclick="copyCodeBlock('${blockId}', this)">نسخ</button>
+              </div>
+              <pre><code id="${blockId}">${codeBody}</code></pre>
+            </div>
+          `;
+        }
+      }
+
+      return html || "<div class='msg-line'></div>";
+    }
+
+    function copyCodeBlock(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const text = el.textContent || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          const prev = btn.textContent;
+          btn.textContent = "تم النسخ ✓";
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        }).catch(() => {});
+      }
+    }
+
+    function appendMessage(senderLabel, rawContent, elementId = null) {
+      const box = document.getElementById("messages");
+      const div = document.createElement("div");
+      div.className = "msg";
+      if (elementId) div.id = elementId;
+      div.innerHTML = "<b>" + escapeHTML(senderLabel) + ":</b><div class='msg-body'>" + formatMarkdown(rawContent) + "</div>";
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function loadSessionHistory() {
+      const box = document.getElementById("messages");
+      try {
+        const res = await fetch("/memory");
+        if (!res.ok) return;
+        const data = await res.json();
+        const msgs = Array.isArray(data.messages) ? data.messages : [];
+        box.innerHTML = "";
+        msgs.forEach(m => {
+          const sender = m.role === "user" ? "أنت" : "AI WORLD";
+          appendMessage(sender, m.content || "");
+        });
+      } catch (e) {}
+    }
+
+    async function clearSession() {
+      const box = document.getElementById("messages");
+      try {
+        await fetch("/memory", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ clear: true })
+        });
+        box.innerHTML = "";
+        appendMessage("AI WORLD", "تم بدء جلسة جديدة. كيفاش نقدر نعاونك دابا؟");
+      } catch (e) {
+        appendMessage("AI WORLD", "تعذر مسح الجلسة حالياً.");
+      }
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById("message");
+      const btn = document.getElementById("send-btn");
+      const message = input.value.trim();
+      if (!message) return;
+
+      input.value = "";
+      if (btn) btn.disabled = true;
+
+      appendMessage("أنت (" + currentMode.toUpperCase() + ")", message);
+      const thinkingId = "thinking-" + Date.now();
+      appendMessage("AI WORLD", "جاري التحليل...", thinkingId);
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message, mode: currentMode })
+        });
+        const data = await response.json();
+        const thinkingEl = document.getElementById(thinkingId);
+
+        if (!response.ok || data.error) {
+          if (thinkingEl) {
+            thinkingEl.innerHTML = "<b>AI WORLD:</b><div class='msg-body'>" + formatMarkdown(data.error || "وقع خطأ في الاتصال.") + "</div>";
+          }
+        } else {
+          const reply = data.reply || data.response || data.message || "";
+          if (thinkingEl) {
+            thinkingEl.innerHTML = "<b>AI WORLD:</b><div class='msg-body'>" + formatMarkdown(reply) + "</div>";
+          }
+        }
+      } catch (err) {
+        const thinkingEl = document.getElementById(thinkingId);
+        if (thinkingEl) {
+          thinkingEl.innerHTML = "<b>AI WORLD:</b><div class='msg-body'>" + formatMarkdown("وقع خطأ في الاتصال.") + "</div>";
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+        const box = document.getElementById("messages");
+        if (box) box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    selectMode("chat");
+    loadSessionHistory();
+  </script>
+</body>
+</html>
